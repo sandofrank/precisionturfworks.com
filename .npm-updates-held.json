@@ -3,22 +3,12 @@
     {
       "package": "typescript",
       "from": "7.0.0",
-      "reason": "typescript-eslint rejects TypeScript 7, so lint fails at config load; wait until typescript-eslint supports it.",
+      "reason": "Keep TypeScript on 6.0.3 because typescript-eslint 8.74.0 still peers only with TypeScript <6.1 and cannot consume TypeScript 7’s native-only compiler API, even though Next 16.4.x can now typecheck through the CLI.",
       "heldBy": "Frank",
       "heldOn": "2026-10-04",
-      "recheck": "2026-12-01",
+      "recheck": "2027-03-01",
       "rechecked": "2026-10-10",
       "recheckResult": "TypeScript 7.0.2 retested 2026-10-10: typescript-eslint 8.71.1 (newest) still pins typescript >=4.8.4 <6.1.0, so eslint config load would crash; still blocked."
-    },
-    {
-      "package": "@types/node",
-      "from": "25.0.0",
-      "reason": "Node typings must not run ahead of the Vercel Node runtime (24 or lower), or code can compile here and fail live.",
-      "heldBy": "Frank",
-      "heldOn": "2026-10-04",
-      "recheck": "2026-12-01",
-      "rechecked": "2026-10-10",
-      "recheckResult": "@types/node 26.6.5 available; Vercel project Node is 24.x so stays on 24.x by policy. Patch 24.19.1 -> 24.19.2 taken 2026-10-10."
     }
   ]
 }
